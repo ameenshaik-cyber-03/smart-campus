@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #FFFFFF;
+    --color-subtle: #F7F8FA;
+    --color-border: #E8EAED;
+    --color-text: #202124;
+    --color-muted: #777F89;
+    --color-accent: #6478E8;
+  }
+
+  .dark {
+    --color-bg: #0F172A;
+    --color-subtle: #182234;
+    --color-border: #334155;
+    --color-text: #F8FAFC;
+    --color-muted: #94A3B8;
+    --color-accent: #818CF8;
+  }
+
+  body {
+    @apply bg-campus-subtle text-campus-text antialiased transition-colors duration-200 selection:bg-brand-500 selection:text-white dark:bg-dark-bg dark:text-dark-text;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Tactile dot grid pattern inspired by Watermelon UI */
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(100, 120, 232, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .bg-dot-pattern {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.16) 1px, transparent 1px);
+}
+
+/* Subtle glass surface */
+.glass-surface {
+  @apply bg-white/80 backdrop-blur-xl dark:bg-dark-card/80;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-campus-border rounded-full hover:bg-campus-muted/50 dark:bg-dark-border dark:hover:bg-dark-muted/50;
+}
