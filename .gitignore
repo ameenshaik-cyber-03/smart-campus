@@ -26,9 +26,9 @@ htmlcov/
 .mypy_cache/
 
 # Node
-node_modules/
-.npm
-*.tsbuildinfo
+# node_modules/               # <-- comment out the global ignore
+# keep the backend’s .venv, etc. but allow the frontend’s deps:
+!frontend/node_modules/
 
 # Uploaded files - NEVER commit user data
 uploads/
