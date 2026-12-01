@@ -40,6 +40,7 @@ allowed_origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization", "X-CSRF-Token"],
@@ -64,6 +65,22 @@ async def startup():
     # For prototype/dev: create_all
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+
+    # Auto-seed demo data if the database has no users yet
+    try:
+        from sqlalchemy import select, func
+        from app.core.database import AsyncSessionLocal
+        from app.models.models import User
+
+        async with AsyncSessionLocal() as db:
+            user_count = await db.scalar(select(func.count(User.user_id)))
+            if user_count == 0:
+                logger.info("Empty database detected — running initial seed...")
+                from seed import seed
+                await seed()
+    except Exception as e:
+        logger.warning(f"Auto-seed skipped or failed: {e}")
+
     logger.info("Database ready.")
 
 
