@@ -204,11 +204,16 @@ Mastering **{topic}** provides the analytical foundation needed for designing re
         Generates structured revision notes in rich Markdown.
         Returns: { 'title': str, 'content': str, 'summary': str }
         """
+        context_block = (
+            f"ADDITIONAL CONTEXT FROM UPLOADED COURSE MATERIALS:\n{context_text[:4000]}"
+            if context_text
+            else ""
+        )
         prompt = f"""
 You are an expert academic professor. Generate comprehensive, high-quality, structured study notes on:
 TOPIC: {topic}
 
-{"ADDITIONAL CONTEXT FROM UPLOADED COURSE MATERIALS:\n" + context_text[:4000] if context_text else ""}
+{context_block}
 
 Please format the notes in clean, structured GitHub Flavored Markdown:
 1. Document Title (# {topic} - Comprehensive Academic Notes)
@@ -316,12 +321,17 @@ In modern higher education technology:
         """
         Generates structured quiz questions with options, correct answers, and explanations.
         """
+        context_block = (
+            f"Context from course materials:\n{context_text[:3000]}"
+            if context_text
+            else ""
+        )
         prompt = f"""
 You are an academic test author. Generate a quiz on the topic: "{topic}".
 Difficulty: {difficulty}
 Total questions: {count}
 Question types requested: {', '.join(question_types)}
-{"Context from course materials:\n" + context_text[:3000] if context_text else ""}
+{context_block}
 
 Return a STRICT JSON ARRAY of objects. Do not include markdown codeblocks or text outside the JSON.
 Each object must have:
