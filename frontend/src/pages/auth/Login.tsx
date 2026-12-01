@@ -78,7 +78,13 @@ export const Login: React.FC = () => {
         navigate('/dashboard');
       }
     } catch (err: any) {
-      const msg = err.response?.data?.detail || 'Invalid email or password. Please try again.';
+      const detail = err.response?.data?.detail;
+      const msg =
+        typeof detail === 'string' && detail
+          ? detail
+          : !err.response
+            ? 'Cannot reach the server. Check VITE_API_BASE_URL and CORS settings.'
+            : `Login request failed (${err.response.status}). Check API configuration.`;
       setError(msg);
     } finally {
       setIsLoading(false);
