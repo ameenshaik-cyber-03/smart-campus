@@ -89,6 +89,7 @@ async def shutdown():
     await engine.dispose()
 
 
+@app.get("/")
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "app": settings.APP_NAME}
