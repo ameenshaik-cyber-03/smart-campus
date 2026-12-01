@@ -37,6 +37,7 @@ fastapi-mail==1.4.2
 qrcode[pil]==8.0
 
 # Utilities
+aiofiles>=24.1.0
 httpx==0.28.1
 pillow==11.1.0
 cryptography==44.0.0
